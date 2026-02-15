@@ -1,8 +1,8 @@
-# todoX | Intelligent Kanban Management
+# todoX | IntelligentTODOX Management
 
 todoX is a premium, high-performance task management solution built with React and Tailwind CSS. It provides a seamless interface for organizing workflows, managing boards, and tracking subtodos with zero friction.
 
-![todoX Preview](https://via.placeholder.com/800x400?text=todoX+Premium+Interface)
+![todoX Preview]()
 
 ## ✨ Core Features
 
