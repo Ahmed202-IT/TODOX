@@ -3,11 +3,11 @@ import { useDispatch, useSelector } from "react-redux";
 import ElipsisMenu from "../components/ElipsisMenu";
 import elipsis from "../assets/icon-vertical-ellipsis.svg";
 import boardsSlice from "../redux/boardsSlice";
-import Subtask from "../components/Subtask";
-import AddEditTaskModal from "./AddEditTaskModal";
+import Subtodo from "../components/Subtodo";
+import AddEditTodoModal from "./AddEditTodoModal";
 import DeleteModal from "./DeleteModal";
 
-function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
+function TodoModal({ todoIndex, colIndex, setIsTodoModalOpen }) {
   const dispatch = useDispatch();
   const [isElipsisMenuOpen, setIsElipsisMenuOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -15,8 +15,8 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
   const board = boards.find((board) => board.isActive === true);
   const columns = board.columns;
   const col = columns.find((col, i) => i === colIndex);
-  const task = col.tasks.find((task, i) => i === taskIndex);
-  const subtasks = task.subtasks;
+  const todo = col.todos.find((todo, i) => i === todoIndex);
+  const subtasks = todo.subtasks;
 
   let completed = 0;
   subtasks.forEach((subtask) => {
@@ -25,7 +25,7 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
     }
   });
 
-  const [status, setStatus] = useState(task.status);
+  const [status, setStatus] = useState(todo.status);
   const [newColIndex, setNewColIndex] = useState(columns.indexOf(col));
   const onChange = (e) => {
     setStatus(e.target.value);
@@ -37,30 +37,30 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
       return;
     }
     dispatch(
-      boardsSlice.actions.setTaskStatus({
-        taskIndex,
+      boardsSlice.actions.setTodoStatus({
+        todoIndex,
         colIndex,
         newColIndex,
         status,
       })
     );
-    setIsTaskModalOpen(false);
+    setIsTodoModalOpen(false);
   };
 
   const onDeleteBtnClick = (e) => {
     if (e.target.textContent === "Delete") {
-      dispatch(boardsSlice.actions.deleteTask({ taskIndex, colIndex }));
-      setIsTaskModalOpen(false);
+      dispatch(boardsSlice.actions.deleteTodo({ todoIndex, colIndex }));
+      setIsTodoModalOpen(false);
       setIsDeleteModalOpen(false);
     } else {
       setIsDeleteModalOpen(false);
     }
   };
 
-  const [isAddTaskModalOpen, setIsAddTaskModalOpen] = useState(false);
+  const [isAddTodoModalOpen, setIsAddTodoModalOpen] = useState(false);
 
   const setOpenEditModal = () => {
-    setIsAddTaskModalOpen(true);
+    setIsAddTodoModalOpen(true);
     setIsElipsisMenuOpen(false);
   };
 
@@ -78,7 +78,7 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
 
       <div className=" scrollbar-hide overflow-y-scroll max-h-[95vh]  my-auto  bg-white dark:bg-[#2b2c37] text-black dark:text-white font-bold shadow-md shadow-[#364e7e1a] max-w-md mx-auto  w-full px-8  py-8 rounded-xl">
         <div className=" relative flex   justify-between w-full items-center">
-          <h1 className=" text-lg">{task.title}</h1>
+          <h1 className=" text-lg">{todo.title}</h1>
 
           <img
             onClick={() => {
@@ -92,16 +92,16 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
             <ElipsisMenu
               setOpenEditModal={setOpenEditModal}
               setOpenDeleteModal={setOpenDeleteModal}
-              type="Task"
+              type="Todo"
             />
           )}
         </div>
         <p className=" text-gray-500 font-[600] tracking-wide text-xs pt-6">
-          {task.description}
+          {todo.description}
         </p>
 
         <p className=" pt-6 text-gray-500 tracking-widest text-sm">
-          Subtasks ({completed} of {subtasks.length})
+          Subtodos ({completed} of {subtasks.length})
         </p>
 
         {/* subtasks section */}
@@ -109,9 +109,9 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
         <div className=" mt-3 space-y-2">
           {subtasks.map((subtask, index) => {
             return (
-              <Subtask
+              <Subtodo
                 index={index}
-                taskIndex={taskIndex}
+                todoIndex={todoIndex}
                 colIndex={colIndex}
                 key={index}
               />
@@ -141,17 +141,17 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
       {isDeleteModalOpen && (
         <DeleteModal
           onDeleteBtnClick={onDeleteBtnClick}
-          type="task"
-          title={task.title}
+          type="todo"
+          title={todo.title}
         />
       )}
 
-      {isAddTaskModalOpen && (
-        <AddEditTaskModal
-          setIsAddTaskModalOpen={setIsAddTaskModalOpen}
-          setIsTaskModalOpen={setIsTaskModalOpen}
+      {isAddTodoModalOpen && (
+        <AddEditTodoModal
+          setIsAddTodoModalOpen={setIsAddTodoModalOpen}
+          setIsTodoModalOpen={setIsTodoModalOpen}
           type="edit"
-          taskIndex={taskIndex}
+          todoIndex={todoIndex}
           prevColIndex={colIndex}
         />
       )}
@@ -159,4 +159,4 @@ function TaskModal({ taskIndex, colIndex, setIsTaskModalOpen }) {
   );
 }
 
-export default TaskModal;
+export default TodoModal;

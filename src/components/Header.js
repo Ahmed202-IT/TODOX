@@ -5,7 +5,7 @@ import iconUp from "../assets/icon-chevron-up.svg";
 import elipsis from "../assets/icon-vertical-ellipsis.svg";
 import HeaderDropDown from "./HeaderDropDown";
 import ElipsisMenu from "./ElipsisMenu";
-import AddEditTaskModal from "../modals/AddEditTaskModal";
+import AddEditTodoModal from "../modals/AddEditTodoModal";
 import AddEditBoardModal from "../modals/AddEditBoardModal";
 import { useDispatch, useSelector } from "react-redux";
 import DeleteModal from "../modals/DeleteModal";
@@ -16,10 +16,10 @@ function Header({ setIsBoardModalOpen, isBoardModalOpen }) {
   const [isElipsisMenuOpen, setIsElipsisMenuOpen] = useState(false);
   const [boardType, setBoardType] = useState("add");
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
+  const [isTodoModalOpen, setIsTodoModalOpen] = useState(false);
 
   const dispatch = useDispatch();
-  
+
   const boards = useSelector((state) => state.boards);
   const board = boards.find((board) => board.isActive);
 
@@ -55,7 +55,7 @@ function Header({ setIsBoardModalOpen, isBoardModalOpen }) {
         <div className=" flex items-center space-x-2  md:space-x-4">
           <img src={Logo} alt=" Logo " className=" h-6 w-6" />
           <h3 className=" md:text-4xl  hidden md:inline-block font-bold  font-sans">
-            kanban
+            todoX
           </h3>
           <div className=" flex items-center ">
             <h3 className=" truncate max-w-[200px] md:text-2xl text-xl font-bold md:ml-20 font-sans  ">
@@ -76,14 +76,14 @@ function Header({ setIsBoardModalOpen, isBoardModalOpen }) {
           <button
             className=" button hidden md:block "
             onClick={() => {
-              setIsTaskModalOpen((prevState) => !prevState);
+              setIsTodoModalOpen((prevState) => !prevState);
             }}
           >
-            + Add New Task
+            + Add New Todo
           </button>
           <button
             onClick={() => {
-              setIsTaskModalOpen((prevState) => !prevState);
+              setIsTodoModalOpen((prevState) => !prevState);
             }}
             className=" button py-1 px-3 md:hidden "
           >
@@ -116,9 +116,9 @@ function Header({ setIsBoardModalOpen, isBoardModalOpen }) {
           />
         )}
       </header>
-      {isTaskModalOpen && (
-        <AddEditTaskModal
-          setIsAddTaskModalOpen={setIsTaskModalOpen}
+      {isTodoModalOpen && (
+        <AddEditTodoModal
+          setIsAddTodoModalOpen={setIsTodoModalOpen}
           type="add"
           device="mobile"
         />

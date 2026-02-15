@@ -1,6 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import data from "../data.json";
 
+/**
+ * Redux slice for managing board states, columns, and todos.
+ */
 const boardsSlice = createSlice({
   name: "boards",
   initialState: data.boards,
@@ -34,15 +37,21 @@ const boardsSlice = createSlice({
         return board;
       });
     },
-    addTask: (state, action) => {
+    /**
+     * Adds a new todo to a specific column.
+     */
+    addTodo: (state, action) => {
       const { title, status, description, subtasks, newColIndex } =
         action.payload;
-      const task = { title, description, subtasks, status };
+      const todo = { title, description, subtasks, status };
       const board = state.find((board) => board.isActive);
       const column = board.columns.find((col, index) => index === newColIndex);
-      column.tasks.push(task);
+      column.todos.push(todo);
     },
-    editTask: (state, action) => {
+    /**
+     * Updates an existing todo's details and potentially its column.
+     */
+    editTodo: (state, action) => {
       const {
         title,
         status,
@@ -50,52 +59,58 @@ const boardsSlice = createSlice({
         subtasks,
         prevColIndex,
         newColIndex,
-        taskIndex,
+        todoIndex,
       } = action.payload;
       const board = state.find((board) => board.isActive);
       const column = board.columns.find((col, index) => index === prevColIndex);
-      const task = column.tasks.find((task, index) => index === taskIndex);
-      task.title = title;
-      task.status = status;
-      task.description = description;
-      task.subtasks = subtasks;
+      const todo = column.todos.find((todo, index) => index === todoIndex);
+      todo.title = title;
+      todo.status = status;
+      todo.description = description;
+      todo.subtasks = subtasks;
       if (prevColIndex === newColIndex) return;
-      column.tasks = column.tasks.filter((task, index) => index !== taskIndex);
+      column.todos = column.todos.filter((todo, index) => index !== todoIndex);
       const newCol = board.columns.find((col, index) => index === newColIndex);
-      newCol.tasks.push(task);
+      newCol.todos.push(todo);
     },
-    dragTask: (state, action) => {
-      const { colIndex, prevColIndex, taskIndex } = action.payload;
+    /**
+     * Handles todo movement between columns via drag and drop.
+     */
+    dragTodo: (state, action) => {
+      const { colIndex, prevColIndex, todoIndex } = action.payload;
       const board = state.find((board) => board.isActive);
       const prevCol = board.columns.find((col, i) => i === prevColIndex);
-      const task = prevCol.tasks.splice(taskIndex, 1)[0];
-      board.columns.find((col, i) => i === colIndex).tasks.push(task);
+      const todo = prevCol.todos.splice(todoIndex, 1)[0];
+      board.columns.find((col, i) => i === colIndex).todos.push(todo);
     },
-    setSubtaskCompleted: (state, action) => {
+    /**
+     * Toggles the completion status of a subtodo.
+     */
+    setSubtodoCompleted: (state, action) => {
       const payload = action.payload;
       const board = state.find((board) => board.isActive);
       const col = board.columns.find((col, i) => i === payload.colIndex);
-      const task = col.tasks.find((task, i) => i === payload.taskIndex);
-      const subtask = task.subtasks.find((subtask, i) => i === payload.index);
+      const todo = col.todos.find((todo, i) => i === payload.todoIndex);
+      const subtask = todo.subtasks.find((subtask, i) => i === payload.index);
       subtask.isCompleted = !subtask.isCompleted;
     },
-    setTaskStatus: (state, action) => {
+    setTodoStatus: (state, action) => {
       const payload = action.payload;
       const board = state.find((board) => board.isActive);
       const columns = board.columns;
       const col = columns.find((col, i) => i === payload.colIndex);
       if (payload.colIndex === payload.newColIndex) return;
-      const task = col.tasks.find((task, i) => i === payload.taskIndex);
-      task.status = payload.status;
-      col.tasks = col.tasks.filter((task, i) => i !== payload.taskIndex);
+      const todo = col.todos.find((todo, i) => i === payload.todoIndex);
+      todo.status = payload.status;
+      col.todos = col.todos.filter((todo, i) => i !== payload.todoIndex);
       const newCol = columns.find((col, i) => i === payload.newColIndex);
-      newCol.tasks.push(task);
+      newCol.todos.push(todo);
     },
-    deleteTask: (state, action) => {
+    deleteTodo: (state, action) => {
       const payload = action.payload;
       const board = state.find((board) => board.isActive);
       const col = board.columns.find((col, i) => i === payload.colIndex);
-      col.tasks = col.tasks.filter((task, i) => i !== payload.taskIndex);
+      col.todos = col.todos.filter((todo, i) => i !== payload.todoIndex);
     },
   },
 });

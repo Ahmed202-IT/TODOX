@@ -2,11 +2,11 @@
   "boards": [
     {
       "name": "Platform Launch",
-      "isActive" : false,
+      "isActive": false,
       "columns": [
         {
           "name": "Todo",
-          "tasks": [
+          "todos": [
             {
               "title": "Build UI for onboarding flow",
               "description": "",
@@ -71,7 +71,7 @@
         },
         {
           "name": "Doing",
-          "tasks": [
+          "todos": [
             {
               "title": "Design settings and search pages",
               "description": "",
@@ -182,7 +182,7 @@
         },
         {
           "name": "Done",
-          "tasks": [
+          "todos": [
             {
               "title": "Conduct 5 wireframe tests",
               "description": "Ensure the layout continues to make sense and we have strong buy-in from potential users.",
@@ -286,11 +286,11 @@
     },
     {
       "name": "Marketing Plan",
-      "isActive" : false,
+      "isActive": false,
       "columns": [
         {
           "name": "Todo",
-          "tasks": [
+          "todos": [
             {
               "title": "Plan Product Hunt launch",
               "description": "",
@@ -368,21 +368,21 @@
         },
         {
           "name": "Doing",
-          "tasks": []
+          "todos": []
         },
         {
           "name": "Done",
-          "tasks": []
+          "todos": []
         }
       ]
     },
     {
       "name": "Roadmap",
-      "isActive" : false,
+      "isActive": false,
       "columns": [
         {
           "name": "Now",
-          "tasks": [
+          "todos": [
             {
               "title": "Launch version one",
               "description": "",
@@ -421,11 +421,11 @@
         },
         {
           "name": "Next",
-          "tasks": []
+          "todos": []
         },
         {
           "name": "Later",
-          "tasks": []
+          "todos": []
         }
       ]
     }

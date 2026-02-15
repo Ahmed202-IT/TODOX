@@ -18,15 +18,15 @@ function DeleteModal({ type, title, onDeleteBtnClick, setIsDeleteModalOpen }) {
         <h3 className=" font-bold text-red-500 text-xl  ">
           Delete this {type}?
         </h3>
-        {type === "task" ? (
+        {type === "todo" ? (
           <p className="text-gray-500 font-[600] tracking-wide text-xs pt-6">
-            Are you sure you want to delete the "{title}" task and its subtasks?
+            Are you sure you want to delete the "{title}" todo and its subtodos?
             This action cannot be reversed.
           </p>
         ) : (
           <p className="text-gray-500 font-[600] tracking-wide text-xs pt-6">
             Are you sure you want to delete the "{title}" board? This action
-            will remove all columns and tasks and cannot be reversed.
+            will remove all columns and todos and cannot be reversed.
           </p>
         )}
 

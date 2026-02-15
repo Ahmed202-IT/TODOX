@@ -4,13 +4,13 @@ import boardsSlice from "../redux/boardsSlice";
 import { v4 as uuidv4 } from "uuid";
 import { useDispatch, useSelector } from "react-redux";
 
-function AddEditBoardModal({ setIsBoardModalOpen, type , }) {
+function AddEditBoardModal({ setIsBoardModalOpen, type, }) {
   const dispatch = useDispatch();
   const [isFirstLoad, setIsFirstLoad] = useState(true);
   const [name, setName] = useState("");
   const [newColumns, setNewColumns] = useState([
-    { name: "Todo", tasks: [], id: uuidv4() },
-    { name: "Doing", tasks: [], id: uuidv4() },
+    { name: "Todo", todos: [], id: uuidv4() },
+    { name: "Doing", todos: [], id: uuidv4() },
   ]);
   const [isValid, setIsValid] = useState(true);
   const board = useSelector((state) => state.boards).find(
@@ -32,7 +32,7 @@ function AddEditBoardModal({ setIsBoardModalOpen, type , }) {
     if (!name.trim()) {
       return false;
     }
-    for (let i = 0 ; i < newColumns.length ; i++) {
+    for (let i = 0; i < newColumns.length; i++) {
       if (!newColumns[i].name.trim()) {
         return false;
       }
@@ -128,7 +128,7 @@ function AddEditBoardModal({ setIsBoardModalOpen, type , }) {
               onClick={() => {
                 setNewColumns((state) => [
                   ...state,
-                  { name: "", tasks: [], id: uuidv4() },
+                  { name: "", todos: [], id: uuidv4() },
                 ]);
               }}
             >

@@ -2,18 +2,18 @@ import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import boardsSlice from "../redux/boardsSlice";
 
-function Subtask({ index, taskIndex, colIndex }) {
+function Subtodo({ index, todoIndex, colIndex }) {
   const dispatch = useDispatch();
   const boards = useSelector((state) => state.boards);
   const board = boards.find((board) => board.isActive === true);
   const col = board.columns.find((col, i) => i === colIndex);
-  const task = col.tasks.find((task, i) => i === taskIndex);
-  const subtask = task.subtasks.find((subtask, i) => i === index);
-  const checked = subtask.isCompleted;
+  const todo = col.todos.find((todo, i) => i === todoIndex);
+  const subtodo = todo.subtasks.find((subtodo, i) => i === index);
+  const checked = subtodo.isCompleted;
 
   const onChange = (e) => {
     dispatch(
-      boardsSlice.actions.setSubtaskCompleted({ index, taskIndex, colIndex })
+      boardsSlice.actions.setSubtodoCompleted({ index, todoIndex, colIndex })
     );
   };
 
@@ -26,10 +26,10 @@ function Subtask({ index, taskIndex, colIndex }) {
         onChange={onChange}
       />
       <p className={checked && " line-through opacity-30 "}>
-      {subtask.title}
+        {subtodo.title}
       </p>
     </div>
   );
 }
 
-export default Subtask;
+export default Subtodo;

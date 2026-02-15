@@ -2,7 +2,7 @@ import { shuffle } from "lodash";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import boardsSlice from "../redux/boardsSlice";
-import Task from "./Task";
+import Todo from "./Todo";
 
 function Column({ colIndex }) {
   const colors = [
@@ -17,7 +17,7 @@ function Column({ colIndex }) {
     "bg-sky-500",
   ];
 
-  
+
 
   const dispatch = useDispatch();
   const [color, setColor] = useState(null)
@@ -31,13 +31,13 @@ function Column({ colIndex }) {
 
 
   const handleOnDrop = (e) => {
-    const { prevColIndex, taskIndex } = JSON.parse(
+    const { prevColIndex, todoIndex } = JSON.parse(
       e.dataTransfer.getData("text")
     );
 
     if (colIndex !== prevColIndex) {
       dispatch(
-        boardsSlice.actions.dragTask({ colIndex, prevColIndex, taskIndex })
+        boardsSlice.actions.dragTodo({ colIndex, prevColIndex, todoIndex })
       );
     }
   };
@@ -54,11 +54,11 @@ function Column({ colIndex }) {
     >
       <p className=" font-semibold flex  items-center  gap-2 tracking-widest md:tracking-[.2em] text-[#828fa3]">
         <div className={`rounded-full w-4 h-4 ${color} `} />
-        {col.name} ({col.tasks.length})
+        {col.name} ({col.todos.length})
       </p>
 
-      {col.tasks.map((task, index) => (
-        <Task key={index} taskIndex={index} colIndex={colIndex} />
+      {col.todos.map((todo, index) => (
+        <Todo key={index} todoIndex={index} colIndex={colIndex} />
       ))}
     </div>
   );

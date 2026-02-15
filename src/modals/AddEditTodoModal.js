@@ -4,12 +4,12 @@ import { v4 as uuidv4 } from "uuid";
 import crossIcon from "../assets/icon-cross.svg";
 import boardsSlice from "../redux/boardsSlice";
 
-function AddEditTaskModal({
+function AddEditTodoModal({
   type,
   device,
-  setIsTaskModalOpen,
-  setIsAddTaskModalOpen,
-  taskIndex,
+  setIsTodoModalOpen,
+  setIsAddTodoModalOpen,
+  todoIndex,
   prevColIndex = 0,
 }) {
   const dispatch = useDispatch();
@@ -23,7 +23,7 @@ function AddEditTaskModal({
 
   const columns = board.columns;
   const col = columns.find((col, index) => index === prevColIndex);
-  const task = col ? col.tasks.find((task, index) => index === taskIndex) : [];
+  const todo = col ? col.todos.find((todo, index) => index === todoIndex) : [];
   const [status, setStatus] = useState(columns[prevColIndex].name);
   const [newColIndex, setNewColIndex] = useState(prevColIndex);
   const [subtasks, setSubtasks] = useState([
@@ -61,12 +61,12 @@ function AddEditTaskModal({
 
   if (type === "edit" && isFirstLoad) {
     setSubtasks(
-      task.subtasks.map((subtask) => {
+      todo.subtasks.map((subtask) => {
         return { ...subtask, id: uuidv4() };
       })
     );
-    setTitle(task.title);
-    setDescription(task.description);
+    setTitle(todo.title);
+    setDescription(todo.description);
     setIsFirstLoad(false);
   }
 
@@ -77,7 +77,7 @@ function AddEditTaskModal({
   const onSubmit = (type) => {
     if (type === "add") {
       dispatch(
-        boardsSlice.actions.addTask({
+        boardsSlice.actions.addTodo({
           title,
           description,
           subtasks,
@@ -87,12 +87,12 @@ function AddEditTaskModal({
       );
     } else {
       dispatch(
-        boardsSlice.actions.editTask({
+        boardsSlice.actions.editTodo({
           title,
           description,
           subtasks,
           status,
-          taskIndex,
+          todoIndex,
           prevColIndex,
           newColIndex,
         })
@@ -111,7 +111,7 @@ function AddEditTaskModal({
         if (e.target !== e.currentTarget) {
           return;
         }
-        setIsAddTaskModalOpen(false);
+        setIsAddTodoModalOpen(false);
       }}
     >
       {/* Modal Section */}
@@ -121,19 +121,19 @@ function AddEditTaskModal({
        shadow-md shadow-[#364e7e1a] max-w-md mx-auto  w-full px-8  py-8 rounded-xl"
       >
         <h3 className=" text-lg ">
-          {type === "edit" ? "Edit" : "Add New"} Task
+          {type === "edit" ? "Edit" : "Add New"} Todo
         </h3>
 
         {/* Task Name */}
 
         <div className="mt-8 flex flex-col space-y-1">
           <label className="  text-sm dark:text-white text-gray-500">
-            Task Name
+            Todo Name
           </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            id="task-name-input"
+            id="todo-name-input"
             type="text"
             className=" bg-transparent  px-4 py-2 outline-none focus:border-0 rounded-md text-sm  border-[0.5px] border-gray-600 focus:outline-[#635fc7] outline-1  ring-0  "
             placeholder=" e.g Take coffee break"
@@ -148,7 +148,7 @@ function AddEditTaskModal({
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            id="task-description-input"
+            id="todo-description-input"
             className=" bg-transparent outline-none min-h-[200px] focus:border-0 px-4 py-2 rounded-md text-sm  border-[0.5px] border-gray-600 focus:outline-[#635fc7] outline-[1px] "
             placeholder="e.g. It's always good to take a break. This 
             15 minute break will  recharge the batteries 
@@ -160,7 +160,7 @@ function AddEditTaskModal({
 
         <div className="mt-8 flex flex-col space-y-3">
           <label className="  text-sm dark:text-white text-gray-500">
-            Subtasks
+            Subtodos
           </label>
 
           {subtasks.map((subtask, index) => (
@@ -193,7 +193,7 @@ function AddEditTaskModal({
               ]);
             }}
           >
-            + Add New Subtask
+            + Add New Subtodo
           </button>
         </div>
 
@@ -216,13 +216,13 @@ function AddEditTaskModal({
               const isValid = validate();
               if (isValid) {
                 onSubmit(type);
-                setIsAddTaskModalOpen(false);
-                type === "edit" && setIsTaskModalOpen(false);
+                setIsAddTodoModalOpen(false);
+                type === "edit" && setIsTodoModalOpen(false);
               }
             }}
             className=" w-full items-center text-white bg-[#635fc7] py-2 rounded-full "
           >
-           {type === "edit" ? " save edit" : "Create task"}
+            {type === "edit" ? " save edit" : "Create todo"}
           </button>
         </div>
       </div>
@@ -230,4 +230,4 @@ function AddEditTaskModal({
   );
 }
 
-export default AddEditTaskModal;
+export default AddEditTodoModal;
